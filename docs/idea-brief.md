@@ -14,23 +14,21 @@ depth: "medium"
 ## 2. Problem
 
 The goal is a learning project, not a fix for a gap in an existing product (owner-reported).
-Desired outcome: a "maximally simple" habit tracker (owner-reported) where the user can:
+Desired outcome: a "maximally simple" habit tracker, buildable in about a couple of hours
+(owner-reported), where the user can:
 
 - track **quantitative** habits (a number per day) and **qualitative** habits (done / not done);
-- see a summary of **how many days in a row** a habit was kept (a streak); for a quantitative
-  habit the daily target is optional — with a target, a day counts when the value reaches it;
-  without one, any value above 0 counts (owner-decided);
+- see **how many days in a row** a habit was kept (current streak) and the **longest streak**
+  (record); for a quantitative habit the daily target is optional — with a target, a day counts
+  when the value reaches it; without one, any value above 0 counts (owner-decided);
 - schedule a habit **every day or on chosen weekdays**; the streak counts only scheduled days,
   so an unscheduled day does not break it (owner-decided);
-- set **reminders**: at most one reminder time per habit, firing only on its scheduled days
+- mark or correct **any past day** from a history view; the streaks are recalculated
   (owner-decided);
-- mark or correct **any past day** from a history view; the streak is recalculated
-  (owner-decided);
+- see the **simplest possible chart**: a strip of the last 30 days, one square per day, filled
+  for kept days; for quantitative habits, brighter where the value is higher (owner-decided);
+- give each habit a color and icon; use a dark theme alongside light (owner-decided);
 - use a minimal, user-friendly interface.
-
-Also in the first version (owner-decided, chosen from a list of four extras — all four picked):
-longest streak (record) next to the current streak; charts and statistics; a color and icon per
-habit; dark theme alongside light.
 
 The Android app "Simple Tracker" that the owner used is the reference for the feel, not a
 product to copy one-to-one (owner-reported; the exact app was not inspected — see §6).
@@ -48,27 +46,28 @@ No external trigger: it is a self-chosen training project (owner-reported).
 
 Constraints (owner-decided):
 
-- **Platform:** a cross-platform mobile app (one codebase for Android and iPhone). The specific
-  framework is not chosen — that belongs to design.
-- **Data:** stored only on the phone (owner-decided).
+- **Platform:** a web app in the browser, for now (2026-12-19; replaces the earlier choice of a
+  cross-platform mobile app, which may return later). The specific framework is not chosen.
+- **Data:** stored only on the user's device (in the browser), no server.
+- **Time budget:** buildable in "a couple of hours" (owner-reported target).
 
 Exclusions (owner-decided):
 
-- No user accounts, no server, no cloud sync — keeps the project "maximally simple". Accepted
-  consequence: data is lost if the phone is lost or the app is removed.
+- No user accounts, no server, no cloud sync. Accepted consequence: data is lost if the browser
+  data is cleared or the device is lost.
+- **No reminders** in the web version: browser notifications are unreliable when the tab is
+  closed. They come back with a future mobile version.
+- No charts beyond the 30-day strip (no percentages, no line/bar charts).
 
 ## 6. Risks
 
-1. **Scope vs. "maximally simple" (weakest point; assumption).** The first version now has
-   two habit types, optional targets, weekday schedules, per-habit reminders, editable history,
-   current + record streaks, charts/statistics, colors/icons and a dark theme. For a solo
-   learning project the main risk is not finishing. Charts/statistics is the largest single
-   extra. Reversible: it can be built as a later step without changing the core.
-2. **Reminders on both platforms (unknown).** Scheduled local notifications behave differently
-   on Android and iPhone (permissions, OS limits on how many can be pending). Not verified;
-   affects design, not the decision to build. Check during design.
-3. **Data loss (accepted by owner).** Phone-only storage means losing the phone loses the history.
-4. **Reference app not inspected.** "Simple Tracker" was not looked up; several Android apps
+1. **Time budget vs. remaining scope (weakest point; assumption).** "A couple of hours" was
+   stated as a target, while weekday schedules, a separate history view for any past day, and
+   colors/icons + dark theme stayed in. The owner was offered "daily habits only" and "one
+   screen with a 7-day grid instead of a history view" and kept the fuller versions. Expect the
+   first build to take longer than two hours, or to land in steps (see §7). Reversible.
+2. **Data loss (accepted by owner).** Browser-only storage is lost if site data is cleared.
+3. **Reference app not inspected.** "Simple Tracker" was not looked up; several Android apps
    have similar names. Nothing in this brief depends on its exact features.
 
 Evidence ledger:
@@ -76,27 +75,26 @@ Evidence ledger:
 | Claim / question | Class | Source / origin | Finding / limit |
 |---|---|---|---|
 | Learning project, no external trigger | owner-reported | conversation, 2026-12-19 | — |
-| Feature list and rules in §2, §5 | owner-reported (decisions) | conversation, answers to questions 3–9 | — |
+| Feature list, rules and exclusions in §2, §5 | owner-reported (decisions) | conversation, answers to questions 3–10 and the follow-up simplification choice | — |
+| Browser notifications unreliable with the tab closed | assumption | interviewer's general knowledge, not verified against a source | moot now: reminders excluded |
 | Reference app's features | unknown | — | not inspected; not needed for the decisions |
-| Notification limits per platform | unknown | — | to verify in design |
-| Scope risk | assumption | interviewer's inline judgment | no independent critique run (low-stakes, reversible, personal project) |
+| Time-budget risk | assumption | interviewer's inline judgment | no independent critique run (low-stakes, reversible, personal project) |
 
 ## 7. Recommendation
 
-Build a cross-platform mobile habit tracker with phone-only storage, delivered in increments
-rather than as one big feature (owner-accepted, 2026-12-19). Suggested order, to be settled in
-the roadmap:
+Build a web habit tracker with browser-only storage, delivered in increments (owner-accepted,
+2026-12-19; reaffirmed after the switch to web). Suggested order, to be settled in the roadmap:
 
 1. Habits (quantitative/qualitative, optional target, schedule) + marking today + current streak.
 2. History view with editing past days + record streak.
-3. Per-habit reminders.
+3. 30-day strip chart.
 4. Colors/icons + dark theme.
-5. Charts and statistics.
 
-Intended result: a usable tracker after step 1, each later step adding one visible capability.
-Tradeoff: a roadmap step costs a little planning up front but keeps a finished app in hand at
-every stage. Rejected alternative: one spec for everything — large for a solo learning project,
-and nothing usable until it is all done.
+Intended result: a usable tracker after step 1 — the part that fits the "couple of hours"
+target — with each later step adding one visible capability.
+Tradeoff: a little planning up front, but a working app in hand at every stage.
+Rejected alternatives: one spec for everything (owner chose steps); a mobile app now (deferred
+for the training version).
 
 Outcome: ready-for-roadmap
 
@@ -106,6 +104,5 @@ Next action: break the idea into steps with `/sdd:roadmap`.
 
 | Question | Consequence | Blocking? | Verification action | Owner |
 |---|---|---|---|---|
-| Which statistics/charts exactly? | sizes the charts step | nonblocking | decide in specify for that step | Angelina |
 | When does a "day" end for the streak (midnight local time, time-zone changes)? | edge cases in streak counting | nonblocking | settle in specify | Angelina |
-| Notification behavior/limits on Android vs iPhone | reminder design | nonblocking | check platform docs in design | unassigned |
+| Which earlier habit values does the 30-day strip's brightness scale against (target, or the habit's own maximum)? | how the chart looks for quantitative habits | nonblocking | settle in specify for the chart step | Angelina |
