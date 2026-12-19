@@ -1,0 +1,68 @@
+{
+  "slug": "_scaffold",
+  "tasks": [
+    {
+      "id": "S1",
+      "title": "Create the Vite + Svelte + TypeScript app with the folder structure, screen switch and CSS tokens",
+      "layer": "scaffold",
+      "deps": [],
+      "acs": [],
+      "dod": "`npm install` and `npm run build` succeed; `npm run dev` boots and shows an empty app shell; folders src/lib/domain, src/lib/storage, src/lib/components, src/screens exist; App.svelte switches screens on a state value; src/app.css declares color/spacing/radius/font CSS variables for light and dark",
+      "files_hint": ["package.json", "vite.config.ts", "tsconfig.json", "svelte.config.js", "index.html", "src/main.ts", "src/App.svelte", "src/app.css", "src/lib/domain/", "src/lib/storage/", "src/lib/components/", "src/screens/"]
+    },
+    {
+      "id": "S2",
+      "title": "Wire Vitest with jsdom and Testing Library plus a smoke test",
+      "layer": "scaffold",
+      "deps": ["S1"],
+      "acs": [],
+      "dod": "`npm test` (vitest run) passes; a smoke test renders App.svelte and finds the app shell; a sample pure-function test in src/lib/domain runs",
+      "files_hint": ["vite.config.ts", "src/App.test.ts", "src/lib/domain/"]
+    },
+    {
+      "id": "S3",
+      "title": "Add the storage adapter with schemaVersion and the migration runner",
+      "layer": "scaffold",
+      "deps": ["S2"],
+      "acs": [],
+      "dod": "src/lib/storage loads/saves one JSON document under one localStorage key; a missing key yields an empty v1 state; migrations.ts runs numbered migrateN functions in order up to the current version; unparseable data falls back to empty state and keeps the raw value under a backup key; all of it unit-tested and green",
+      "files_hint": ["src/lib/storage/storage.ts", "src/lib/storage/migrations.ts", "src/lib/storage/storage.test.ts"]
+    },
+    {
+      "id": "S4",
+      "title": "Add ESLint, svelte-check and Prettier behind npm run lint",
+      "layer": "scaffold",
+      "deps": ["S1"],
+      "acs": [],
+      "dod": "`npm run lint` runs eslint and svelte-check and passes on the skeleton; `npm run format` runs Prettier",
+      "files_hint": ["eslint.config.js", ".prettierrc", "package.json"]
+    },
+    {
+      "id": "S5",
+      "title": "Make the app an installable offline PWA",
+      "layer": "scaffold",
+      "deps": ["S1"],
+      "acs": [],
+      "dod": "vite-plugin-pwa configured with name, theme color, icons (192/512 + maskable + apple-touch-icon); `npm run build` emits manifest.webmanifest and a service worker; Vite base path set for GitHub Pages (/habit-tracker/)",
+      "files_hint": ["vite.config.ts", "public/icons/", "index.html"]
+    },
+    {
+      "id": "S6",
+      "title": "Add GitHub Actions: build, test and lint on every push, deploy to GitHub Pages from main",
+      "layer": "scaffold",
+      "deps": ["S2", "S4", "S5"],
+      "acs": [],
+      "dod": "workflow YAML is valid; its commands are exactly npm ci, npm run lint, npm test, npm run build; the deploy job publishes dist/ to GitHub Pages only on main",
+      "files_hint": [".github/workflows/ci.yml"]
+    },
+    {
+      "id": "S7",
+      "title": "Write CLAUDE.md from the foundation conventions",
+      "layer": "scaffold",
+      "deps": ["S1"],
+      "acs": [],
+      "dod": "CLAUDE.md lists the commands (dev, build, test, lint), the folder roles and dependency direction, storage/migration rules, date and ID conventions, and styling-through-CSS-variables — matching docs/architecture-map.md",
+      "files_hint": ["CLAUDE.md"]
+    }
+  ]
+}
